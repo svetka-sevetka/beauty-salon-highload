@@ -1,0 +1,51 @@
+services:
+  postgres-primary:
+    image: postgres:16
+    container_name: salon-postgres-primary
+    environment:
+      POSTGRES_DB: salon_db
+      POSTGRES_USER: salon_user
+      POSTGRES_PASSWORD: salon_password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5433:5432"
+    entrypoint:
+      - bash
+      - -c
+      - |
+        mkdir -p /etc/postgresql
+        printf "local all all trust\nhost all all 0.0.0.0/0 trust\nhost replication all 0.0.0.0/0 trust\n" > /etc/postgresql/pg_hba.conf
+        exec docker-entrypoint.sh postgres -c wal_level=replica -c max_wal_senders=10 -c max_replication_slots=10 -c hot_standby=on -c hba_file=/etc/postgresql/pg_hba.conf
+    volumes:
+      - postgres_primary_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salon_user -d salon_db"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  postgres-replica:
+    image: postgres:16
+    container_name: salon-postgres-replica
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    ports:
+      - "5434:5432"
+    entrypoint:
+      - bash
+      - -c
+      - |
+        if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
+          rm -rf /var/lib/postgresql/data/*
+          pg_basebackup -h postgres-primary -p 5432 -U salon_user -D /var/lib/postgresql/data -Fp -Xs -P -R
+          chown -R postgres:postgres /var/lib/postgresql/data
+          chmod 700 /var/lib/postgresql/data
+        fi
+        exec gosu postgres postgres -c hot_standby=on
+    volumes:
+      - postgres_replica_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_primary_data:
+  postgres_replica_data:

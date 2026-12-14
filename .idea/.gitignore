@@ -1,0 +1,14 @@
+# Compiled & Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

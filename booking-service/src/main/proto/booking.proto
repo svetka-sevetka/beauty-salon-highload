@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.salon.bookingservice.grpc";
+option java_outer_classname = "BookingProto";
+
+package booking;
+
+service BookingGrpcService {
+  // Синхронное получение деталей брони для сервиса Амишки (Уведомления / Аналитика)
+  rpc GetBookingDetails (GetBookingRequest) returns (BookingDetailsResponse);
+
+  // Быстрая проверка, свободен ли слот у мастера
+  rpc CheckSlotAvailability (SlotAvailabilityRequest) returns (SlotAvailabilityResponse);
+}
+
+message GetBookingRequest {
+  int64 booking_id = 1;
+}
+
+message BookingDetailsResponse {
+  int64 booking_id = 1;
+  string client_name = 2;
+  string client_phone = 3;
+  string master_name = 4;
+  string service_title = 5;
+  string price = 6;
+  string start_time = 7;
+  string end_time = 8;
+  string status = 9;
+}
+
+message SlotAvailabilityRequest {
+  int64 master_id = 1;
+  string start_time = 2;
+  string end_time = 3;
+}
+
+message SlotAvailabilityResponse {
+  bool is_available = 1;
+  string message = 2;
+}
