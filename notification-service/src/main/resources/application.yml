@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: notification-service
+
+  # Твоя отдельная БД уведомлений (Database-per-Service)
+  datasource:
+    url: jdbc:postgresql://localhost:5435/notifications_db
+    username: notif_user
+    password: notif_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  # Kafka Producer + Consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# Подключение Outbox-ретранслятора к таблице outbox_events Миланы
+outbox:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/salon_db
+    username: salon_user
+    password: salon_password
+  topic: booking-events
+
+# Адрес gRPC-сервера Миланы
+grpc:
+  booking-service:
+    host: localhost
+    port: 9090
