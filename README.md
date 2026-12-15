@@ -7,3 +7,6 @@
 1. **Поднять PostgreSQL (Primary `:5433` + Read-Replica `:5434`):**
    ```bash
    docker-compose up -d
+
+## Architecture Diagram
+![Architecture](architecture.png)
