@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosé Beauty Studio — Online Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #FFF5F8;
+            --bg-gradient: linear-gradient(135deg, #FFF5F8 0%, #FDE8EF 100%);
+            --card-bg: #FFFFFF;
+            --soft-pink: #FCE4EC;
+            --pink-accent: #E86A92;
+            --pink-hover: #D4527B;
+            --pink-border: #F5D0DC;
+            --text-dark: #3D262E;
+            --text-muted: #8C6A75;
+            --mint-bg: #E8F8F0;
+            --mint-text: #278059;
+            --red-bg: #FDECEC;
+            --red-text: #C94A5A;
+            --shadow-soft: 0 10px 30px rgba(232, 106, 146, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--pink-border);
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--pink-accent);
+            font-style: italic;
+        }
+
+        .status-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            background: var(--soft-pink);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #D1B3BD;
+        }
+
+        .dot.online {
+            background: #36B37E;
+            box-shadow: 0 0 8px rgba(54, 179, 126, 0.6);
+        }
+
+        .welcome-banner {
+            max-width: 1200px;
+            margin: 30px auto 24px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .welcome-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .main-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--pink-border);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 14px;
+            border: 1.5px solid var(--pink-border);
+            background: #FFF9FB;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: none;
+            border-color: var(--pink-accent);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(232, 106, 146, 0.12);
+        }
+
+        .key-box {
+            background: var(--soft-pink);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+
+        .key-box-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .key-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .key-row input {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--pink-border);
+            background: #FFFFFF;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            background: var(--pink-accent);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 16px rgba(232, 106, 146, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-soft {
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--pink-border);
+            background: #FFFFFF;
+            color: var(--pink-accent);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-soft:hover {
+            background: var(--soft-pink);
+        }
+
+        .right-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .list-card {
+            background: #FFF9FB;
+            border: 1px solid var(--pink-border);
+            border-radius: 18px;
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            transition: 0.2s;
+        }
+
+        .list-card:hover {
+            background: #FFFFFF;
+            border-color: #EFA8BF;
+        }
+
+        .list-card h4 {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .list-card p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .badge {
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-ok {
+            background: var(--mint-bg);
+            color: var(--mint-text);
+        }
+
+        .badge-cancel {
+            background: var(--red-bg);
+            color: var(--red-text);
+        }
+
+        .badge-pink {
+            background: var(--soft-pink);
+            color: var(--pink-accent);
+        }
+
+        .btn-cancel {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid #F3B8C2;
+            background: var(--red-bg);
+            color: var(--red-text);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #FAD7DC;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 22px;
+            border-radius: 16px;
+            background: var(--text-dark);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(61, 38, 46, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌸 Rosé <span>Beauty Studio</span></div>
+    <div class="status-row">
+        <div class="status-pill">
+            <span class="dot" id="dot-booking"></span>
+            Booking Service (:8080)
+        </div>
+        <div class="status-pill">
+            <span class="dot" id="dot-notif"></span>
+            Notification Service (:8081)
+        </div>
+    </div>
+</header>
+
+<section class="welcome-banner">
+    <h1>Time to Glow & Self-Care ✨</h1>
+    <p>Choose your favorite stylist and a convenient time slot — we will instantly confirm your visit and send a sweet reminder.</p>
+</section>
+
+<div class="main-grid">
+    <!-- Booking Form -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">New Appointment</div>
+                <div class="card-sub">Fill in your details to book a visit</div>
+            </div>
+        </div>
+
+        <form id="bookingForm">
+            <div class="field">
+                <label>Your Name</label>
+                <input type="text" id="clientName" placeholder="e.g. Amira" required>
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="text" id="clientPhone" placeholder="+7 (700) 123-45-67" required>
+            </div>
+
+            <div class="field">
+                <label>Select Stylist</label>
+                <select id="masterSelect" required></select>
+            </div>
+
+            <div class="field">
+                <label>Beauty Treatment</label>
+                <select id="serviceSelect" required></select>
+            </div>
+
+            <div class="field">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="startTime" required>
+            </div>
+
+            <div class="key-box">
+                <div class="key-box-title">🔑 Duplicate Protection (Idempotency-Key)</div>
+                <div class="key-row">
+                    <input type="text" id="idempotencyKey" readonly>
+                    <button type="button" class="btn-soft" onclick="regenerateKey()">New Key</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Book Appointment 💕</button>
+        </form>
+    </div>
+
+    <!-- Right Stack: Bookings & Notifications -->
+    <div class="right-stack">
+        <!-- Bookings List -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Your Appointments</div>
+                    <div class="card-sub">Fetched from PostgreSQL Read-Replica</div>
+                </div>
+                <button class="btn-soft" onclick="loadAll()">↻ Refresh</button>
+            </div>
+            <div class="items-list" id="bookingsList">
+                <p style="font-size:13px; color:var(--text-muted)">Loading schedule...</p>
+            </div>
+        </div>
+
+        <!-- Notifications List -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Client Notifications 💌</div>
+                    <div class="card-sub">Delivered automatically via Kafka & gRPC</div>
+                </div>
+                <span class="badge badge-pink">Live Stream</span>
+            </div>
+            <div class="items-list" id="notificationsList">
+                <p style="font-size:13px; color:var(--text-muted)">Waiting for new notifications...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const BOOKING_API = '/api/v1';
+    const NOTIF_API = 'http://localhost:8081/api/v1/notifications';
+
+    function regenerateKey() {
+        document.getElementById('idempotencyKey').value = 'rose-' + crypto.randomUUID().slice(0, 10);
+    }
+
+    function showToast(msg, isError = false) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.background = isError ? '#C94A5A' : '#3D262E';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function setDefaultDateTime() {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        d.setHours(14, 0, 0, 0);
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('startTime').value =
+            `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
+    }
+
+    async function loadDictionaries() {
+        try {
+            const [mastersRes, servicesRes] = await Promise.all([
+                fetch(`${BOOKING_API}/masters`),
+                fetch(`${BOOKING_API}/services`)
+            ]);
+            const masters = await mastersRes.json();
+            const services = await servicesRes.json();
+
+            document.getElementById('masterSelect').innerHTML = masters
+                .map(m => {
+                    const mName = m.name || m.fullName || m.title || `Stylist #${m.id}`;
+                    const mSpec = m.specialization || m.specialty || 'Senior Stylist';
+                    return `<option value="${m.id}">${mName} (${mSpec})</option>`;
+                })
+                .join('');
+
+            document.getElementById('serviceSelect').innerHTML = services
+                .map(s => {
+                    const sTitle = s.title || s.name || s.serviceName || `Service #${s.id}`;
+                    const duration = s.durationMinutes || s.duration || 60;
+                    return `<option value="${s.id}" data-duration="${duration}">${sTitle} — ${s.price} ₸ (${duration} min)</option>`;
+                })
+                .join('');
+
+            document.getElementById('dot-booking').classList.add('online');
+        } catch (e) {
+            document.getElementById('dot-booking').classList.remove('online');
+        }
+    }
+
+    async function loadBookings() {
+        try {
+            const res = await fetch(`${BOOKING_API}/bookings`);
+            const bookings = await res.json();
+            const container = document.getElementById('bookingsList');
+
+            if (!bookings.length) {
+                container.innerHTML = '<p style="font-size:13px; color:var(--text-muted)">No appointments booked yet 🌸</p>';
+                return;
+            }
+
+            container.innerHTML = bookings.map(b => {
+                const isCancelled = b.status === 'CANCELLED';
+                const start = b.startTime ? new Date(b.startTime).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+                const masterLabel = b.masterName || (b.master && (b.master.name || b.master.fullName)) || ('ID ' + b.masterId);
+                const serviceLabel = b.serviceTitle || b.serviceName || (b.service && (b.service.title || b.service.name)) || ('ID ' + b.serviceId);
+                return `
+                    <div class="list-card">
+                        <div>
+                            <h4>#${b.id} · ${b.clientName} <span style="font-weight:400; color:var(--text-muted)">(${b.clientPhone || ''})</span></h4>
+                            <p>Stylist: <strong>${masterLabel}</strong> · Treatment: <strong>${serviceLabel}</strong> · ${start}</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="badge ${isCancelled ? 'badge-cancel' : 'badge-ok'}">${isCancelled ? 'Cancelled' : 'Confirmed'}</span>
+                            ${!isCancelled ? `<button class="btn-cancel" onclick="cancelBooking(${b.id})">Cancel</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    async function loadNotifications() {
+        try {
+            const res = await fetch(NOTIF_API);
+            const list = await res.json();
+            document.getElementById('dot-notif').classList.add('online');
+            const container = document.getElementById('notificationsList');
+
+            if (!list.length) {
+                container.innerHTML = '<p style="font-size:13px; color:var(--text-muted)">Notifications will appear here after booking 💌</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(n => `
+                <div class="list-card">
+                    <div>
+                        <h4>${n.message || n.title || 'Notification for Booking #' + (n.bookingId || n.id)}</h4>
+                        <p>Recipient: <strong>${n.recipient || n.clientName || 'Client'}</strong> · Event: ${n.eventType || n.type || 'BOOKING'}</p>
+                    </div>
+                    <span class="badge badge-ok">Sent ✨</span>
+                </div>
+            `).join('');
+        } catch (e) {
+            document.getElementById('dot-notif').classList.remove('online');
+        }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const serviceOpt = document.getElementById('serviceSelect').selectedOptions[0];
+        const duration = parseInt(serviceOpt?.dataset?.duration || '60', 10);
+        const startVal = document.getElementById('startTime').value;
+        const startDate = new Date(startVal);
+        const endDate = new Date(startDate.getTime() + duration * 60000);
+
+        const payload = {
+            clientName: document.getElementById('clientName').value,
+            clientPhone: document.getElementById('clientPhone').value,
+            masterId: Number(document.getElementById('masterSelect').value),
+            serviceId: Number(document.getElementById('serviceSelect').value),
+            startTime: startDate.toISOString(),
+            endTime: endDate.toISOString()
+        };
+
+        try {
+            const res = await fetch(`${BOOKING_API}/bookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Idempotency-Key': document.getElementById('idempotencyKey').value
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.message || err.error || 'This slot is already taken or invalid');
+            }
+
+            showToast('Yay! Appointment booked, notification is on its way 💕');
+            await loadBookings();
+            setTimeout(loadNotifications, 1500);
+        } catch (err) {
+            showToast(err.message, true);
+        }
+    });
+
+    async function cancelBooking(id) {
+        try {
+            const res = await fetch(`${BOOKING_API}/bookings/${id}/cancel`, { method: 'PATCH' });
+            if (!res.ok) throw new Error('Failed to cancel appointment');
+            showToast(`Appointment #${id} cancelled`);
+            await loadBookings();
+            setTimeout(loadNotifications, 1500);
+        } catch (err) {
+            showToast(err.message, true);
+        }
+    }
+
+    function loadAll() {
+        loadDictionaries();
+        loadBookings();
+        loadNotifications();
+    }
+
+    regenerateKey();
+    setDefaultDateTime();
+    loadAll();
+    setInterval(loadNotifications, 3000);
+</script>
+</body>
+</html>
